@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Ninja Store | متجر الألعاب الرقمية - ستيم أوفلاين وأونلاين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: clip;
+        }
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: #060913;
+            color: #F8FAFC;
+            width: 100%;
+            max-width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow-x: clip;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        .hero-bg {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.22), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(59, 130, 246, 0.22), transparent 45%),
+                #060913;
+        }
+        .card-surface {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(9, 14, 28, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-surface:hover {
+            border-color: rgba(59, 130, 246, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(239, 68, 68, 0.22), 0 8px 20px -10px rgba(59, 130, 246, 0.25);
+        }
+        .btn-neon {
+            background: linear-gradient(90deg, #ef4444, #3b82f6);
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+        .btn-neon:hover {
+            filter: brightness(1.12);
+        }
+        .glow-dual {
+            box-shadow: 0 0 40px -10px rgba(239, 68, 68, 0.35), 0 0 40px -10px rgba(59, 130, 246, 0.35);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        img {
+            max-width: 100%;
+        }
+        @media (max-width: 480px) {
+            .header-brand-sub {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 h-16 sm:h-20 bg-[#060913]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#ef4444] to-[#3b82f6] flex items-center justify-center shadow-lg shadow-red-500/20 group-hover:scale-105 transition-transform shrink-0">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L4 7v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V7l-8-5zm-4.5 9.2c1.2-.5 2.8-.6 4.5-.2 1.7-.4 3.3-.3 4.5.2.3.1.5.4.5.7 0 1.4-1.3 2.1-3 2.1-.8 0-1.5-.2-2-.5-.5.3-1.2.5-2 .5-1.7 0-3-.7-3-2.1 0-.3.2-.6.5-.7z"/>
+                    </svg>
+                </div>
+                <div class="leading-tight min-w-0">
+                    <span class="block font-black text-base sm:text-xl text-white tracking-tight truncate" dir="ltr">Ninja Store</span>
+                    <span data-i18n="brand_sub" class="header-brand-sub block text-[10px] sm:text-[11px] font-bold text-slate-400 truncate">متجر الألعاب الرقمية والاشتراكات</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-300">
+                <a href="#latest-games-section" data-i18n="nav_latest" class="hover:text-red-400 transition-colors">الألعاب الحديثة</a>
+                <a href="#categories-bar" data-i18n="nav_categories" class="hover:text-blue-400 transition-colors">الأقسام</a>
+                <a href="#reviews-section" data-i18n="nav_reviews" class="hover:text-red-400 transition-colors">تقييمات العملاء</a>
+                <a href="#faq-section" data-i18n="nav_faq" class="hover:text-blue-400 transition-colors">الأسئلة الشائعة</a>
+            </nav>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+                <button id="lang-toggle-btn" aria-label="Switch Language"
+                    class="flex items-center justify-center bg-[#0F172A] hover:bg-[#16223D] text-white text-[11px] sm:text-sm font-extrabold py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl border border-red-500/35 hover:border-blue-500/60 transition-colors">
+                    <span id="lang-toggle-label">EN</span>
+                </button>
+
+                <div class="relative">
+                    <select id="currency-select" aria-label="اختر العملة"
+                        class="appearance-none bg-[#0F172A] hover:bg-[#16223D] text-white text-[11px] sm:text-sm font-bold py-2 sm:py-2.5 pr-2.5 sm:pr-3 pl-6 sm:pl-8 rounded-xl border border-blue-500/35 focus:outline-none focus:border-red-500 cursor-pointer transition-colors">
+                        <option value="JOD">JOD</option>
+                        <option value="USD">USD</option>
+                    </select>
+                    <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-400 absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+
+                <button id="open-cart-btn" class="relative flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-red-600/20 to-blue-600/20 hover:from-red-600/35 hover:to-blue-600/35 border border-red-500/40 text-white px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span class="hidden sm:inline" data-i18n="cart">السلة</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-[20px] sm:min-w-[22px] sm:h-[22px] px-1 sm:px-1.5 text-[10px] sm:text-xs font-extrabold rounded-full bg-gradient-to-r from-[#ef4444] to-[#3b82f6] text-white">0</span>
+                </button>
+
+                <button id="mobile-menu-btn" aria-label="القائمة" class="lg:hidden p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden px-4 pb-4 pt-2 bg-[#060913]/98 backdrop-blur-xl border-b border-white/10 flex-col gap-1.5 text-sm font-bold text-slate-300 shadow-xl">
+            <a href="#latest-games-section" data-i18n="nav_latest" class="py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-red-400">الألعاب الحديثة</a>
+            <a href="#categories-bar" data-i18n="nav_categories" class="py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-blue-400">الأقسام</a>
+            <a href="#reviews-section" data-i18n="nav_reviews" class="py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-red-400">تقييمات العملاء</a>
+            <a href="#faq-section" data-i18n="nav_faq" class="py-2.5 px-3 rounded-lg hover:bg-white/5 hover:text-blue-400">الأسئلة الشائعة</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-bg border-b border-white/10 pt-8 pb-8 sm:pt-14 sm:pb-14 overflow-visible">
+        <div class="absolute -top-24 -right-24 w-56 sm:w-72 h-56 sm:h-72 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-56 sm:w-72 h-56 sm:h-72 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 mb-5 sm:mb-6 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+                <span data-i18n="hero_badge" class="text-[11px] sm:text-sm font-bold text-slate-200">Ninja Store • تسليم سريع ومضمون 100%</span>
+                <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
+            </div>
+
+            <h1 class="text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-4 sm:mb-5 leading-tight">
+                <span data-i18n="hero_title_1" class="text-white">ألعابك الرقمية</span>
+                <span data-i18n="hero_title_2" class="bg-gradient-to-l from-[#ef4444] via-rose-400 to-[#3b82f6] bg-clip-text text-transparent"> في مكان واحد</span>
+            </h1>
+
+            <p data-i18n="hero_subtitle" class="max-w-2xl mx-auto text-slate-300 text-xs sm:text-lg font-medium mb-6 sm:mb-8 leading-relaxed px-2">
+                أقوى ألعاب الـ PC حسابات ستيم أوفلاين، حسابات ستيم أونلاين كاملة البيانات، بكجات توفير، واشتراكات رقمية بأفضل الأسعار.
+            </p>
+
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto relative group z-30">
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-[#ef4444] to-[#3b82f6] rounded-2xl blur opacity-40 group-hover:opacity-75 transition duration-300"></div>
+                <div class="relative flex items-center bg-[#0A101F] rounded-2xl border border-white/15 overflow-hidden">
+                    <span class="px-3 text-blue-400 shrink-0">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+                        </svg>
+                    </span>
+                    <input type="text" id="search-input"
+                        placeholder="ابحث عن لعبة، بكج، أو اشتراك..."
+                        class="w-full bg-transparent text-white placeholder-slate-400 py-3 sm:py-4 px-1.5 sm:px-2 text-xs sm:text-base font-medium focus:outline-none">
+                    <button id="clear-search-btn" class="hidden px-3 sm:px-4 text-slate-400 hover:text-red-400 transition-colors" title="مسح البحث">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Live Search Suggestions Dropdown -->
+                <div id="search-suggestions" class="hidden absolute top-full mt-2 left-0 right-0 z-50 bg-[#0A101F]/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl overflow-hidden text-right"></div>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-8 sm:mt-10 grid grid-cols-3 max-w-xl mx-auto gap-2 sm:gap-4 pt-5 sm:pt-6 border-t border-white/10">
+                <div>
+                    <p id="stat-products-count" class="text-lg sm:text-2xl font-black text-[#ef4444]">0</p>
+                    <p data-i18n="stat_games" class="text-[10px] sm:text-xs text-slate-400 font-semibold leading-tight">عرض ولعبة جاهزة</p>
+                </div>
+                <div>
+                    <p data-i18n="stat_delivery_val" class="text-lg sm:text-2xl font-black text-white">5 - 15 د</p>
+                    <p data-i18n="stat_delivery" class="text-[10px] sm:text-xs text-slate-400 font-semibold leading-tight">سرعة التسليم</p>
+                </div>
+                <div>
+                    <p class="text-lg sm:text-2xl font-black text-[#3b82f6]">100%</p>
+                    <p data-i18n="stat_warranty" class="text-[10px] sm:text-xs text-slate-400 font-semibold leading-tight">أمان وضمان كامل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Games Section -->
+    <section id="latest-games-section" class="border-b border-white/10 bg-[#070C18] py-6 sm:py-8">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+                <div>
+                    <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2">
+                        <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-[#ef4444] to-[#3b82f6] inline-block"></span>
+                        <span data-i18n="latest_title">الألعاب الحديثة</span>
+                    </h2>
+                    <p data-i18n="latest_sub" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">أحدث الإضافات المختارة لك في الصفحة الرئيسية</p>
+                </div>
+            </div>
+            <div id="latest-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+            <div id="latest-empty-state" class="hidden text-center py-8 px-4 card-surface rounded-2xl border border-white/10 text-slate-400 text-xs sm:text-sm font-bold"></div>
+        </div>
+    </section>
+
+    <!-- Main Category Filter Tabs -->
+    <section id="categories-bar" class="sticky top-16 sm:top-20 z-30 bg-[#060913]/95 backdrop-blur-md border-b border-white/10 py-2.5 sm:py-3.5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div id="category-pills" class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog -->
+    <main id="products-section" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div id="catalog-header" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <div>
+                <h2 class="text-xl sm:text-3xl font-black text-white flex items-center gap-2 sm:gap-2.5">
+                    <span class="w-1.5 h-6 sm:h-8 rounded-full bg-gradient-to-b from-[#ef4444] to-[#3b82f6] inline-block"></span>
+                    <span id="catalog-title-text" data-i18n="catalog_title">كتالوج الألعاب والاشتراكات</span>
+                    <button id="close-category-btn" class="hidden mr-1 px-2.5 py-1 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-500/40 text-red-300 text-xs font-extrabold transition-colors" title="إغلاق القسم">✕</button>
+                </h2>
+                <p id="results-count" class="text-xs sm:text-sm text-slate-400 mt-1 font-medium">عرض المنتجات</p>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-auto w-full sm:w-auto justify-between sm:justify-start">
+                <label for="sort-select" data-i18n="sort_by" class="text-xs text-slate-400 font-bold shrink-0">ترتيب حسب:</label>
+                <select id="sort-select" class="bg-[#0F172A] text-slate-200 text-xs sm:text-sm font-bold py-2 px-3 rounded-xl border border-white/10 focus:outline-none focus:border-blue-500 flex-1 sm:flex-none">
+                    <option value="featured" data-i18n="sort_featured">الأكثر طلباً</option>
+                    <option value="price-asc" data-i18n="sort_price_asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc" data-i18n="sort_price_desc">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="products-grid" class="hidden grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-12 sm:py-16 px-4 card-surface rounded-3xl my-6">
+            <h3 id="empty-title" class="text-lg sm:text-xl font-extrabold text-white mb-2">لا توجد منتجات مضافة حالياً</h3>
+            <p id="empty-desc" class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto mb-6">المتجر جاهز لإضافة قائمتك الجديدة من الألعاب والعروض.</p>
+            <button id="reset-filters-btn" data-i18n="empty_btn" class="btn-neon text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm shadow-lg">
+                إغلاق التصفية
+            </button>
+        </div>
+    </main>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews-section" class="py-12 sm:py-16 border-t border-white/10 bg-[#080D1B]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 card-surface p-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-white/10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-400 border border-red-500/30 text-[11px] sm:text-xs font-extrabold mb-3">
+                        <span data-i18n="reviews_badge">★ 5.0 تقييمات موثقة من عملائنا</span>
+                    </div>
+                    <h2 data-i18n="reviews_title" class="text-xl sm:text-4xl font-black text-white">تجارب لاعبين وثقوا بنا</h2>
+                    <p data-i18n="reviews_subtitle" class="text-slate-300 text-xs sm:text-base mt-2 max-w-2xl">
+                        آراء حقيقية لعملاء تعاملوا مع Ninja Store على منشورنا الرسمي في إنستغرام.
+                    </p>
+                </div>
+
+                <a href="https://www.instagram.com/p/DQjXnaFjRdz/?utm_source=ig_web_button_share_sheet&bqrl=MzRlODBiNWFlZA=="
+                   target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-[#ef4444] via-pink-600 to-[#3b82f6] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm shadow-xl transition-all">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                    <span data-i18n="reviews_ig_btn">شاهد التقييمات على Instagram</span>
+                </a>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+            <div class="mt-7 sm:mt-8 text-center">
+                <button id="toggle-reviews-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-extrabold text-xs sm:text-sm transition-all">
+                    عرض جميع التقييمات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq-section" class="py-12 sm:py-16 border-t border-white/10">
+        <div class="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 sm:mb-10">
+                <span data-i18n="faq_badge" class="text-[11px] sm:text-xs font-extrabold px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">مركز المساعدة</span>
+                <h2 data-i18n="faq_title" class="text-xl sm:text-4xl font-black text-white mt-3">الأسئلة الشائعة</h2>
+            </div>
+            <div id="faq-list" class="space-y-3 sm:space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#04070F] border-t border-white/10 pt-10 sm:pt-12 pb-24 lg:pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3 sm:mb-4">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#ef4444] to-[#3b82f6] flex items-center justify-center font-black text-white">N</div>
+                        <span class="font-black text-lg sm:text-xl text-white" dir="ltr">Ninja Store</span>
+                    </div>
+                    <p data-i18n="footer_desc" class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        وجهتك الأولى لشراء ألعاب البي سي، حسابات ستيم أوفلاين وستيم أونلاين، البكجات، والاشتراكات بأفضل الأسعار وضمان كامل.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 data-i18n="footer_links" class="font-extrabold text-white mb-3 sm:mb-4 text-sm sm:text-base">روابط سريعة</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+                        <li><a href="#latest-games-section" data-i18n="nav_latest" class="hover:text-red-400 transition-colors">الألعاب الحديثة</a></li>
+                        <li><a href="#categories-bar" data-i18n="nav_categories" class="hover:text-blue-400 transition-colors">الأقسام</a></li>
+                        <li><a href="#reviews-section" data-i18n="nav_reviews" class="hover:text-red-400 transition-colors">تقييمات العملاء</a></li>
+                        <li><a href="#faq-section" data-i18n="nav_faq" class="hover:text-blue-400 transition-colors">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 data-i18n="footer_contact" class="font-extrabold text-white mb-3 sm:mb-4 text-sm sm:text-base">تواصل معنا</h4>
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
+                        <a href="https://wa.me/962781361997" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
+                            <span data-i18n="footer_wa">واتساب المتجر (0781361997)</span>
+                        </a>
+                        <a href="https://www.instagram.com/ninjastore_jo/" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#ef4444] to-[#3b82f6] text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all">
+                            <span data-i18n="footer_ig">حساب Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-500 text-center">
+                <p data-i18n="footer_copy">© 2026 متجر Ninja Store. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-4">
+                    <span>JOD • USD • PayPal • CliQ</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-[55] hidden bg-black/85 backdrop-blur-md p-2 sm:p-6 overflow-y-auto">
+        <div class="max-w-5xl mx-auto bg-[#0A101F] border border-white/15 rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-2 sm:my-4">
+            <div class="p-4 sm:p-6 bg-[#0E162B] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-base sm:text-xl font-black text-white flex flex-wrap items-center gap-2">
+                        <span>⚙️ لوحة تحكم Ninja Store</span>
+                        <span id="admin-count-badge" class="text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">0</span>
+                        <span id="admin-latest-count-badge" class="text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">★ 0 حديثة</span>
+                    </h3>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-1">إضافة، تعديل، حذف المنتجات، تحديد الألعاب الحديثة، وتصدير/استيراد products.json</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <input type="file" id="admin-import-file" accept=".json,application/json" class="hidden">
+                    <button id="admin-import-btn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-[11px] sm:text-xs font-bold text-emerald-300">📤 استيراد JSON</button>
+                    <button id="admin-export-btn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] sm:text-xs font-bold text-slate-200">📥 تصدير JSON</button>
+                    <button id="admin-reset-btn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-[11px] sm:text-xs font-bold text-red-300">↺ إعادة ضبط</button>
+                    <button id="close-admin-btn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/5 hover:bg-red-600 text-white font-bold flex items-center justify-center">✕</button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                <div class="lg:col-span-5 bg-[#0F172A] border border-white/10 rounded-2xl p-4 sm:p-5 h-fit">
+                    <h4 id="admin-form-title" class="font-extrabold text-white text-sm sm:text-base mb-4">➕ إضافة منتج جديد</h4>
+                    <form id="admin-product-form" class="space-y-3">
+                        <input type="hidden" id="admin-edit-id">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اسم المنتج</label>
+                            <input type="text" id="admin-title" required placeholder="مثال: Forza Horizon 5"
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">القسم</label>
+                                <select id="admin-category"
+                                    class="w-full bg-[#060913] border border-white/15 rounded-xl px-2.5 sm:px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <option value="ستيم أوفلاين">ستيم أوفلاين</option>
+                                    <option value="ستيم أونلاين">ستيم أونلاين</option>
+                                    <option value="بكجات">بكجات</option>
+                                    <option value="اشتراكات وبرامج">اشتراكات وبرامج</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1">السعر (JOD)</label>
+                                <input type="number" id="admin-price" step="0.01" min="0" required placeholder="1.50"
+                                    class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500" dir="ltr">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">الشارة (Badge)</label>
+                            <input type="text" id="admin-badge" placeholder="Steam Offline"
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500" dir="ltr">
+                        </div>
+                        <label class="flex items-center gap-2 text-xs font-bold text-amber-300 cursor-pointer pt-1">
+                            <input type="checkbox" id="admin-latest" class="rounded accent-amber-500">
+                            <span>★ عرض في قسم "الألعاب الحديثة"</span>
+                        </label>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">اختر صورة من جهازك (مفضل)</label>
+                            <input type="file" id="admin-image-file" accept="image/*"
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2 text-xs text-slate-300 file:ml-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                            <p class="text-[10px] text-slate-500 mt-1">أو ضع رابطاً مباشراً / رقم Steam App ID بالأسفل</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">رابط الصورة المباشر (اختياري)</label>
+                            <input type="url" id="admin-image-url" placeholder="https://example.com/image.jpg"
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" dir="ltr">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">أو رقم Steam App ID (اختياري)</label>
+                            <input type="number" id="admin-steam-id" placeholder="مثال: 1174180"
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-blue-500" dir="ltr">
+                        </div>
+                        <div class="rounded-xl overflow-hidden border border-white/10 bg-[#060913] h-28 flex items-center justify-center relative">
+                            <img id="admin-img-preview" src="" alt="معاينة الصورة" class="hidden w-full h-full object-cover">
+                            <span id="admin-img-placeholder" class="text-[11px] text-slate-500 font-bold">معاينة صورة اللعبة</span>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">الوصف</label>
+                            <textarea id="admin-desc" rows="2" placeholder="وصف مختصر للمنتج..."
+                                class="w-full bg-[#060913] border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"></textarea>
+                        </div>
+                        <div class="flex gap-2 pt-2">
+                            <button type="submit" id="admin-save-btn" class="flex-1 btn-neon py-2.5 rounded-xl text-white font-extrabold text-xs sm:text-sm">حفظ المنتج</button>
+                            <button type="button" id="admin-delete-form-btn" class="hidden px-4 py-2.5 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-300 font-bold text-xs transition-colors">حذف</button>
+                            <button type="button" id="admin-cancel-edit-btn" class="hidden px-4 py-2.5 rounded-xl bg-white/10 text-slate-200 font-bold text-xs">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 flex flex-col gap-3">
+                    <input type="text" id="admin-search" placeholder="ابحث داخل اللوحة لتعديل أي لعبة..."
+                        class="w-full bg-[#0F172A] border border-white/15 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500">
+                    <div id="admin-products-list" class="space-y-2 max-h-[420px] lg:max-h-[540px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-[#0C1324] border border-white/15 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl glow-dual my-auto">
+            <button id="close-product-modal" aria-label="إغلاق" class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-red-600 text-white flex items-center justify-center transition-colors font-bold">✕</button>
+            <div id="product-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm">
+        <div class="fixed top-0 left-0 h-full w-[92vw] sm:w-full max-w-md bg-[#0A101E] border-r border-white/15 shadow-2xl flex flex-col">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between bg-[#0E162B]">
+                <div>
+                    <h3 data-i18n="cart_title" class="font-black text-base sm:text-lg text-white">سلة المشتريات</h3>
+                    <p id="cart-items-count-text" class="text-[11px] sm:text-xs text-slate-400">0 منتجات في السلة</p>
+                </div>
+                <button id="close-cart-btn" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center font-bold">✕</button>
+            </div>
+
+            <div id="cart-items-container" class="flex-grow overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+
+            <div class="p-4 sm:p-5 border-t border-white/10 bg-[#0E162B] space-y-3">
+                <div class="flex items-center justify-between py-1">
+                    <span data-i18n="cart_total" class="text-slate-300 font-bold text-xs sm:text-sm">المجموع الإجمالي:</span>
+                    <span id="cart-total-price" class="text-xl sm:text-2xl font-black bg-gradient-to-l from-[#ef4444] to-[#3b82f6] bg-clip-text text-transparent">0.00 JOD</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <button id="whatsapp-checkout-btn" class="w-full py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+                        <span data-i18n="cart_wa_btn">طلب عبر واتساب</span>
+                    </button>
+                    <button id="instagram-checkout-btn" class="w-full py-3 px-3 rounded-xl bg-gradient-to-r from-[#ef4444] via-pink-600 to-[#3b82f6] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all">
+                        <span data-i18n="cart_ig_btn">طلب عبر إنستغرام</span>
+                    </button>
+                </div>
+                <button id="copy-order-direct-btn" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                    <span data-i18n="cart_copy_btn">نسخ نص الطلب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Support Widget (Bottom Left) -->
+    <div id="floating-support-widget" class="fixed bottom-20 left-4 lg:bottom-6 sm:left-6 z-40">
+        <!-- Popover Menu -->
+        <div id="support-popover" class="hidden absolute bottom-16 left-0 w-72 sm:w-80 bg-[#0A101F]/98 backdrop-blur-xl border border-white/15 rounded-2xl shadow-2xl p-4 space-y-3 glow-dual">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h4 class="text-sm font-black text-white">بتسأل عن منتج غير متوفر؟ 🛍️</h4>
+                    <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">تواصل معنا مباشرة وسنحاول توفيره لك بأفضل سعر بأسرع وقت!</p>
+                </div>
+                <button id="close-support-popover" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-300 hover:text-red-300 font-bold text-xs shrink-0 flex items-center justify-center">✕</button>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+                <a href="https://wa.me/962781361997?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Ninja%20Store%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%20%D8%BA%D9%8A%D8%B1%20%D9%85%D8%AA%D9%88%D9%81%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1%3A%20"
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-colors">
+                    <span>تواصل عبر واتساب</span>
+                </a>
+                <a href="https://www.instagram.com/ninjastore_jo/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#ef4444] via-pink-600 to-[#3b82f6] hover:brightness-110 text-white font-extrabold text-xs flex items-center justify-center gap-2 transition-all">
+                    <span>تواصل عبر إنستغرام</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button id="support-toggle-btn" aria-label="اسأل عن منتج غير متوفر"
+            class="w-13 h-13 sm:w-14 sm:h-14 p-3.5 rounded-full btn-neon text-white shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform border border-white/20">
+            <svg class="w-6 h-6" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#060913]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 flex items-center justify-around shadow-2xl">
+        <a href="#" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white px-2 py-1 rounded-xl">
+            <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span data-i18n="mnav_home">الرئيسية</span>
+        </a>
+        <a href="#latest-games-section" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-red-400 px-2 py-1 rounded-xl">
+            <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/>
+            </svg>
+            <span data-i18n="mnav_latest">الحديثة</span>
+        </a>
+        <a href="#categories-bar" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-blue-400 px-2 py-1 rounded-xl">
+            <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span data-i18n="mnav_categories">الأقسام</span>
+        </a>
+        <a href="#reviews-section" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-amber-400 px-2 py-1 rounded-xl">
+            <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+            <span data-i18n="mnav_reviews">التقييمات</span>
+        </a>
+        <button id="mobile-bottom-cart-btn" type="button" class="relative flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-red-400 px-2 py-1 rounded-xl">
+            <span id="mobile-bottom-cart-badge" class="hidden absolute -top-0.5 right-1 min-w-[16px] h-[16px] px-1 text-[9px] font-black rounded-full bg-gradient-to-r from-[#ef4444] to-[#3b82f6] text-white items-center justify-center">0</span>
+            <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span data-i18n="cart">السلة</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] text-center px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-[#0F172A] border border-blue-500/40 text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+    <script>
+        const CATEGORIES = [
+            { id: 'ستيم أوفلاين', label: 'ستيم أوفلاين' },
+            { id: 'ستيم أونلاين', label: 'ستيم أونلاين' },
+            { id: 'بكجات', label: 'بكجات' },
+            { id: 'اشتراكات وبرامج', label: 'اشتراكات وبرامج' }
+        ];
+
+        const CATEGORY_ICONS = {
+            'ستيم أوفلاين': '<svg class="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path stroke-linecap="round" d="M6 12h4m-2-2v4m7-1h.01m3-2h.01"/></svg>',
+            'ستيم أونلاين': '<svg class="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>',
+            'بكجات': '<svg class="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8l-9-4-9 4 9 4 9-4zM3 8v8l9 4 9-4V8M12 12v8"/></svg>',
+            'اشتراكات وبرامج': '<svg class="w-4 h-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3l1.5 4.5L11 9l-4.5 1.5L5 15l-1.5-4.5L-1 9l4.5-1.5L5 3zm14 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>'
+        };
+
+        const PRODUCTS = [
+            // Steam Online (18 games from user screenshots)
+            { id: 'on_fc27', title: 'FC 27', category: 'ستيم أونلاين', priceJod: 28, badge: 'Steam Online', steamAppId: 3405690, accent: 'from-blue-900/90 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة FC 27.' },
+            { id: 'on_gtav', title: 'Grand Theft Auto V', category: 'ستيم أونلاين', priceJod: 10, badge: 'Steam Online', steamAppId: 271590, accent: 'from-emerald-900/80 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة GTA V.' },
+            { id: 'on_rdr2', title: 'Red Dead Redemption 2', category: 'ستيم أونلاين', priceJod: 9.5, badge: 'Steam Online', steamAppId: 1174180, accent: 'from-red-900/90 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Red Dead Redemption 2.' },
+            { id: 'on_fc26', title: 'FC 26', category: 'ستيم أونلاين', priceJod: 5.5, badge: 'Steam Online', steamAppId: 3405690, accent: 'from-indigo-900/90 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة FC 26.' },
+            { id: 'on_bodycam', title: 'BODYCAM', category: 'ستيم أونلاين', priceJod: 9, badge: 'Steam Online', steamAppId: 2406770, accent: 'from-zinc-900 to-red-950', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة BODYCAM.' },
+            { id: 'on_squad', title: 'Squad', category: 'ستيم أونلاين', priceJod: 8.5, badge: 'Steam Online', steamAppId: 393380, accent: 'from-amber-900/80 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Squad.' },
+            { id: 'on_arc', title: 'ARC Raiders', category: 'ستيم أونلاين', priceJod: 19.5, badge: 'Steam Online', steamAppId: 1808500, accent: 'from-rose-900/80 to-blue-950', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة ARC Raiders.' },
+            { id: 'on_fh5', title: 'Forza Horizon 5', category: 'ستيم أونلاين', priceJod: 12, badge: 'Steam Online', steamAppId: 1551360, accent: 'from-rose-900/80 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Forza Horizon 5.' },
+            { id: 'on_rust', title: 'Rust', category: 'ستيم أونلاين', priceJod: 7.5, badge: 'Steam Online', steamAppId: 252490, accent: 'from-orange-950 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Rust.' },
+            { id: 'on_trucks', title: 'Euro Truck Simulator 2 + American Truck Simulator', category: 'ستيم أونلاين', priceJod: 4, badge: 'Steam Online', steamAppId: 227300, accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أونلاين رسمي يضم محاكي الشاحنات الأوروبي والأمريكي.' },
+            { id: 'on_it2', title: 'It Takes Two', category: 'ستيم أونلاين', priceJod: 7.5, badge: 'Steam Online', steamAppId: 1426210, accent: 'from-blue-900/80 to-pink-900/70', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة It Takes Two.' },
+            { id: 'on_arma3', title: 'Arma 3', category: 'ستيم أونلاين', priceJod: 4.5, badge: 'Steam Online', steamAppId: 107410, accent: 'from-slate-800 to-zinc-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Arma 3.' },
+            { id: 'on_awayout', title: 'A Way Out', category: 'ستيم أونلاين', priceJod: 5.5, badge: 'Steam Online', steamAppId: 1222700, accent: 'from-orange-900/80 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة A Way Out.' },
+            { id: 'on_ark', title: 'ARK: Survival Evolved', category: 'ستيم أونلاين', priceJod: 3, badge: 'Steam Online', steamAppId: 346110, accent: 'from-emerald-950 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة ARK: Survival Evolved.' },
+            { id: 'on_split', title: 'Split Fiction', category: 'ستيم أونلاين', priceJod: 15.5, badge: 'Steam Online', steamAppId: 2001120, accent: 'from-purple-900/80 to-blue-950', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Split Fiction.' },
+            { id: 'on_beamng', title: 'BeamNG.drive', category: 'ستيم أونلاين', priceJod: 7.5, badge: 'Steam Online', steamAppId: 284160, accent: 'from-blue-900/80 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة BeamNG.drive.' },
+            { id: 'on_sons', title: 'Sons Of The Forest', category: 'ستيم أونلاين', priceJod: 4.5, badge: 'Steam Online', steamAppId: 1326470, accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Sons Of The Forest.' },
+            { id: 'on_ready', title: 'Ready or Not', category: 'ستيم أونلاين', priceJod: 7.5, badge: 'Steam Online', steamAppId: 1144200, accent: 'from-red-900/85 to-slate-900', desc: 'حساب ستيم أونلاين رسمي كامل البيانات للعبة Ready or Not.' },
+
+            // Steam Offline (Original catalog)
+            { id: '1046078', title: "Resident Evil Games + DLC's", category: 'ستيم أوفلاين', priceJod: 4.28, badge: 'Steam Offline', latest: true, steamAppId: 2050650, accent: 'from-red-900/90 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي يضم ألعاب Resident Evil مع الإضافات.' },
+            { id: '1539938', title: 'Call of Duty: Modern Warfare 4', category: 'ستيم أوفلاين', priceJod: 2.84, badge: 'Steam Offline', latest: true, accent: 'from-blue-900/90 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Call of Duty: Modern Warfare 4.' },
+            { id: '1301657', title: 'Forza Horizon 5 + 6 Premium Edition', category: 'ستيم أوفلاين', priceJod: 3.16, badge: 'Steam Offline', latest: true, accent: 'from-red-800/80 to-blue-900/80', desc: 'حساب ستيم أوفلاين رسمي يضم Forza Horizon 5 و 6 نسخة Premium.' },
+            { id: '1314135', title: 'Football Manager 27 {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 2.18, badge: 'Steam Offline', latest: true, accent: 'from-emerald-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Football Manager 27 بدون Denuvo.' },
+            { id: '1419248', title: 'FC 27', category: 'ستيم أوفلاين', priceJod: 2.15, badge: 'Steam Offline', accent: 'from-blue-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة EA Sports FC 27.' },
+            { id: '1253694', title: 'Phantom Blade Zero {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 2.13, badge: 'Steam Offline', accent: 'from-red-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Phantom Blade Zero بدون Denuvo.' },
+            { id: '1407998', title: 'Resident Evil Remake Trilogy', category: 'ستيم أوفلاين', priceJod: 2.13, badge: 'Steam Offline', accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي لثلاثية Resident Evil Remake.' },
+            { id: '1408315', title: "Forza Horizon 6 + DLC's", category: 'ستيم أوفلاين', priceJod: 2.13, badge: 'Steam Offline', accent: 'from-blue-800/80 to-red-900/60', desc: 'حساب ستيم أوفلاين رسمي للعبة Forza Horizon 6 مع الإضافات.' },
+            { id: '1451689', title: 'Microsoft Flight Simulator 2020', category: 'ستيم أوفلاين', priceJod: 1.78, badge: 'Steam Offline', accent: 'from-sky-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Microsoft Flight Simulator 2020.' },
+            { id: '1706374', title: 'FC 25', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-blue-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة EA Sports FC 25.' },
+            { id: '1706381', title: 'FC 26', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-indigo-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة EA Sports FC 26.' },
+            { id: '1408313', title: "Forza Horizon 5 + DLC's", category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-rose-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Forza Horizon 5 مع الإضافات.' },
+            { id: '1644849', title: 'Euro 2 and American Truck Simulator', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي يضم محاكي الشاحنات الأوروبي والأمريكي.' },
+            { id: '1530039', title: 'Tomb Raider Trilogy', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-amber-900/70 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي لثلاثية Tomb Raider.' },
+            { id: '1614203', title: 'Dirt Town', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-red-900/70 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Dirt Town.' },
+            { id: '1217522', title: 'Ori: The Collection', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-cyan-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي لمجموعة Ori: The Collection.' },
+            { id: '1462554', title: 'The Wolf Among Us Remastered', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-purple-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة The Wolf Among Us Remastered.' },
+            { id: '1293666', title: 'Outlast 1 + 2', category: 'ستيم أوفلاين', priceJod: 1.77, badge: 'Steam Offline', accent: 'from-red-950 to-zinc-900', desc: 'حساب ستيم أوفلاين رسمي يضم Outlast 1 و Outlast 2.' },
+            { id: '1041697', title: 'Crimson Desert Enhanced {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 1.67, badge: 'Steam Offline', accent: 'from-red-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Crimson Desert Enhanced بدون Denuvo.' },
+            { id: '1041705', title: 'Onimusha: Way of the Sword {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 1.52, badge: 'Steam Offline', accent: 'from-slate-900 to-red-900/70', desc: 'حساب ستيم أوفلاين رسمي للعبة Onimusha: Way of the Sword بدون Denuvo.' },
+            { id: '1041702', title: 'CONTROL Resonant', category: 'ستيم أوفلاين', priceJod: 1.52, badge: 'Steam Offline', accent: 'from-blue-950 to-red-900/70', desc: 'حساب ستيم أوفلاين رسمي للعبة CONTROL Resonant.' },
+            { id: '1292810', title: "Marvel's Avengers", category: 'ستيم أوفلاين', priceJod: 1.43, badge: 'Steam Offline', accent: 'from-blue-900/80 to-red-900/60', desc: 'حساب ستيم أوفلاين رسمي للعبة Marvel Avengers.' },
+            { id: '1606085', title: 'Brotato', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Brotato.' },
+            { id: '1605889', title: 'Layers of Fear (2016)', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Layers of Fear (2016).' },
+            { id: '1623036', title: 'Borderlands 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/70 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Borderlands 2.' },
+            { id: '1301369', title: 'Resident Evil 4 Remake + DLC', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/90 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Resident Evil 4 Remake مع الإضافة.' },
+            { id: '1407618', title: 'The Long Drive', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-orange-900/70 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة The Long Drive.' },
+            { id: '1604978', title: 'Project Zomboid', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-emerald-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Project Zomboid.' },
+            { id: '1398960', title: 'Forza Horizon 4', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Forza Horizon 4.' },
+            { id: '1604432', title: 'Human: Fall Flat', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-sky-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Human: Fall Flat.' },
+            { id: '1606141', title: 'Ghostrunner 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Ghostrunner 2.' },
+            { id: '1604323', title: 'Left 4 Dead', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-emerald-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Left 4 Dead.' },
+            { id: '1604518', title: 'Sid Meier’s Civilization VI', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/75 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Sid Meier’s Civilization VI.' },
+            { id: '1604915', title: 'Ghostwire: Tokyo', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-indigo-900/80 to-red-900/60', desc: 'حساب ستيم أوفلاين رسمي للعبة Ghostwire: Tokyo.' },
+            { id: '1473094', title: 'Metro Exodus', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Metro Exodus.' },
+            { id: '1605803', title: 'Control Ultimate Edition', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Control Ultimate Edition.' },
+            { id: '1641097', title: 'Resident Evil 3 Remake', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/90 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Resident Evil 3 Remake.' },
+            { id: '1623002', title: 'Shadows of Doubt', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Shadows of Doubt.' },
+            { id: '1622904', title: 'My Summer Car', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/70 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة My Summer Car.' },
+            { id: '1604282', title: 'Payday 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Payday 2.' },
+            { id: '1605638', title: 'DiRT Rally 2.0', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-rose-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة DiRT Rally 2.0.' },
+            { id: '1605599', title: 'Last Epoch', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-purple-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Last Epoch.' },
+            { id: '1604814', title: 'Raft', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-cyan-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Raft.' },
+            { id: '1622862', title: 'REVEIL', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة REVEIL.' },
+            { id: '1604888', title: 'Dying Light 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Dying Light 2.' },
+            { id: '1623047', title: 'inZOI', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-sky-900/75 to-indigo-950', desc: 'حساب ستيم أوفلاين رسمي للعبة inZOI.' },
+            { id: '1491344', title: 'Mortal Kombat 1', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-800/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Mortal Kombat 1.' },
+            { id: '1606243', title: 'Cities: Skylines II', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-800/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Cities: Skylines II.' },
+            { id: '1604598', title: 'RimWorld', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-amber-950', desc: 'حساب ستيم أوفلاين رسمي للعبة RimWorld.' },
+            { id: '1605244', title: 'Sons Of The Forest', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-emerald-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Sons Of The Forest.' },
+            { id: '1605137', title: 'Slime Rancher 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-pink-900/75 to-sky-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Slime Rancher 2.' },
+            { id: '1604633', title: 'The Forest', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-950 to-emerald-950', desc: 'حساب ستيم أوفلاين رسمي للعبة The Forest.' },
+            { id: '1431264', title: 'It Takes Two', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-900/80 to-pink-900/70', desc: 'حساب ستيم أوفلاين رسمي للعبة It Takes Two.' },
+            { id: '1425543', title: 'Kingdom Come: Deliverance', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/75 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Kingdom Come: Deliverance.' },
+            { id: '1499041', title: 'A Way Out', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-orange-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة A Way Out.' },
+            { id: '1534354', title: 'Split Fiction', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-purple-900/80 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Split Fiction.' },
+            { id: '1622985', title: 'Emberward', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/75 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Emberward.' },
+            { id: '1731181', title: 'Reanimal + Red Flags DLC', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Reanimal مع إضافة Red Flags.' },
+            { id: '1622894', title: 'Buckshot Roulette', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Buckshot Roulette.' },
+            { id: '1604676', title: 'Dying Light', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Dying Light.' },
+            { id: '1701626', title: 'BioShock Legacy Collection', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-cyan-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي لمجموعة BioShock Legacy Collection.' },
+            { id: '1407948', title: 'Reanimal Digital Deluxe', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Reanimal نسخة Digital Deluxe.' },
+            { id: '1440445', title: 'BeamNG.drive', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة BeamNG.drive.' },
+            { id: '1480175', title: 'Cuphead', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/80 to-amber-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Cuphead.' },
+            { id: '1604387', title: 'Left 4 Dead 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-emerald-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Left 4 Dead 2.' },
+            { id: '1604565', title: 'Total War: WARHAMMER II', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Total War: WARHAMMER II.' },
+            { id: '1604728', title: "Marvel's Spider-Man: Miles Morales", category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/90 to-slate-900', desc: "حساب ستيم أوفلاين رسمي للعبة Marvel's Spider-Man: Miles Morales." },
+            { id: '1604773', title: 'Phasmophobia', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Phasmophobia.' },
+            { id: '1604859', title: 'BIOMUTANT', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/75 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة BIOMUTANT.' },
+            { id: '1604952', title: 'Resident Evil Village', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Resident Evil Village.' },
+            { id: '1605058', title: 'The Long Dark', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-sky-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة The Long Dark.' },
+            { id: '1605098', title: 'Forspoken', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-indigo-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Forspoken.' },
+            { id: '1605205', title: 'Atomic Heart', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Atomic Heart.' },
+            { id: '1041707', title: 'Forza Horizon 6', category: 'ستيم أوفلاين', priceJod: 1.41, badge: 'Steam Offline', accent: 'from-blue-800/80 to-red-900/60', desc: 'حساب ستيم أوفلاين رسمي للعبة Forza Horizon 6.' },
+            { id: '1046193', title: 'Days Gone', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Days Gone.' },
+            { id: '1301653', title: 'Dark Souls Remastered', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Dark Souls Remastered.' },
+            { id: '1046199', title: 'Monster Hunter: World', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-emerald-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Monster Hunter: World.' },
+            { id: '1421141', title: 'Euro Truck Simulator 2', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Euro Truck Simulator 2.' },
+            { id: '1046190', title: 'Lies of P + Overture', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-blue-950 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Lies of P مع إضافة Overture.' },
+            { id: '1046189', title: 'Skyrim', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-indigo-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Skyrim.' },
+            { id: '1408334', title: 'Bully', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-blue-900/80 to-amber-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Bully.' },
+            { id: '1046188', title: 'Kingdom Come: Deliverance II', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/75 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Kingdom Come: Deliverance II.' },
+            { id: '1041771', title: 'Sekiro: Shadows Die Twice', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/90 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Sekiro: Shadows Die Twice.' },
+            { id: '1046186', title: 'SILENT HILL 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-slate-800', desc: 'حساب ستيم أوفلاين رسمي للعبة SILENT HILL 2.' },
+            { id: '1046175', title: 'DARK SOULS II + Scholar of the First Sin', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-amber-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة DARK SOULS II مع إضافة Scholar of the First Sin.' },
+            { id: '1046187', title: 'Detroit: Become Human', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-sky-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Detroit: Become Human.' },
+            { id: '1408438', title: 'Geometry Dash', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-cyan-900/80 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Geometry Dash.' },
+            { id: '1046116', title: 'Hogwarts Legacy {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-indigo-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Hogwarts Legacy بدون Denuvo.' },
+            { id: '1046173', title: 'DARK SOULS III', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-orange-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة DARK SOULS III.' },
+            { id: '1046183', title: 'Clair Obscur: Expedition 33', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-rose-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Clair Obscur: Expedition 33.' },
+            { id: '1046185', title: 'SILENT HILL f', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-red-950 to-zinc-900', desc: 'حساب ستيم أوفلاين رسمي للعبة SILENT HILL f.' },
+            { id: '1046184', title: 'Hollow Knight', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-blue-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Hollow Knight.' },
+            { id: '1408336', title: 'Sleeping Dogs', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-red-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Sleeping Dogs.' },
+            { id: '1041708', title: "Ghost of Tsushima DIRECTOR'S CUT", category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-800/85 to-slate-900', desc: "حساب ستيم أوفلاين رسمي للعبة Ghost of Tsushima DIRECTOR'S CUT." },
+            { id: '1046178', title: 'Little Nightmares II', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-slate-900 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Little Nightmares II.' },
+            { id: '1041709', title: 'Resident Evil Requiem {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Resident Evil Requiem بدون Denuvo.' },
+            { id: '1041833', title: 'The Blood of Dawnwalker', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-900/90 to-zinc-900', desc: 'حساب ستيم أوفلاين رسمي للعبة The Blood of Dawnwalker.' },
+            { id: '1046176', title: 'Little Nightmares III', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Little Nightmares III.' },
+            { id: '1046172', title: 'God of War Ragnarök', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-sky-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة God of War Ragnarök.' },
+            { id: '1046171', title: 'God of War 4', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-blue-900/85 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة God of War 4.' },
+            { id: '1046170', title: 'Forza Horizon 5', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-rose-900/80 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Forza Horizon 5.' },
+            { id: '1041704', title: '007 First Light', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة 007 First Light.' },
+            { id: '1041710', title: 'ELDEN RING + Shadow of the Erdtree', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة ELDEN RING مع إضافة Shadow of the Erdtree.' },
+            { id: '1046155', title: 'WWE 2K24', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-red-900/85 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة 2K 2024.' },
+            { id: '1041720', title: 'Spider-Man 2', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-red-800/85 to-blue-900/80', desc: 'حساب ستيم أوفلاين رسمي للعبة Spider-Man 2.' },
+            { id: '1041736', title: 'The Last of Us Part II Remastered', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-emerald-950', desc: 'حساب ستيم أوفلاين رسمي للعبة The Last of Us Part II Remastered.' },
+            { id: '1046169', title: 'Cyberpunk 2077 + Phantom Liberty', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-yellow-900/80 to-blue-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Cyberpunk 2077 مع إضافة Phantom Liberty.' },
+            { id: '1041759', title: 'Mafia: The Old Country', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-950 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Mafia: The Old Country.' },
+            { id: '1041791', title: 'PRAGMATA', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-blue-900/85 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة PRAGMATA.' },
+            { id: '1629539', title: 'PUKEY GODDESS SHOT TRICK', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-purple-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة PUKEY GODDESS SHOT TRICK.' },
+            { id: '1041813', title: 'The Witcher 3: Wild Hunt Remastered', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-slate-800 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة The Witcher 3: Wild Hunt Remastered.' },
+            { id: '1041713', title: 'Black Myth: Wukong {No Denuvo}', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-amber-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة Black Myth: Wukong بدون Denuvo.' },
+            { id: '1041830', title: 'Mortal Shell II', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-zinc-900 to-red-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Mortal Shell II.' },
+            { id: '1046182', title: 'Little Nightmares Enhanced', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-slate-900 to-amber-950', desc: 'حساب ستيم أوفلاين رسمي للعبة Little Nightmares Enhanced.' },
+            { id: '1046205', title: 'A Plague Tale: Requiem', category: 'ستيم أوفلاين', priceJod: 1.06, badge: 'Steam Offline', accent: 'from-amber-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة A Plague Tale: Requiem.' },
+            { id: '1041714', title: 'UNCHARTED 4 + Legacy of Thieves', category: 'ستيم أوفلاين', priceJod: 1.42, badge: 'Steam Offline', accent: 'from-sky-900/80 to-slate-900', desc: 'حساب ستيم أوفلاين رسمي للعبة UNCHARTED 4 مع إضافة Legacy of Thieves.' }
+        ];
+
+        const REVIEWS = [
+            'خدمه رائعه جداً ❤️',
+            'أمانه وسرعه بالتعامل الله يباركلك يارب 👍🏻👍🏻😍😍',
+            'خدمة مرتبة جدًا🤝',
+            'كل الشكر والتقدير إلكم تعامل راقٍ ولطيف وثقة فعلًا بتستاهلوها 🤍 عنجد التعامل معكم مريح وكل مرة بتثبتوا إنكم قدّ الثقة 🙏🏻',
+            '10/10الخدمه',
+            'اشي مرتب للأمانة🔥',
+            'مضمون و ثقة و رد سريع و امانة و صدق في التعامل ❤️',
+            'شكرا كثير والله خدمة بتجنن و سريع بالرد بالمساعدة و ثقة',
+            'ما شاء الله أفصل متجر من ناحيت الامان والتقه ❤️❤️',
+            'ماشاء الله عنكم',
+            '100 من 100 أمانة وخدمة وسرعة وضمان وتعامل ولا اروع 🫡❤️❤️🔥👌',
+            'تعامل من افضل ما يكون ورد سريع وأمانة 🔥🔥🔥❤️❤️❤️',
+            'خدمه ممتازة وسريعه 👍🏻😍',
+            'خدمه VIP🔥',
+            'اقسم بالله العظيم افضل متجر اتعامل معاه بحياتي صاحب المتجر أمين وصادق وهذا اهم أشي و الأسعار جدا جدا جميله 🩷🩷',
+            'سرعة بالإستجابة و التسليم',
+            'خدمه خمس نجوم 🔥🔥👏',
+            'مصداقيه وتعامل اشي بجنن❤️🔥',
+            'الشب ورده❤️',
+            '🫡🫡🫡🫡',
+            'والله خدمة بتجنن ورد بسرعة وتعامل يجنن 😍',
+            'امانة ومصداقية عالية🔥❤️',
+            'ع الاول استمر 👍',
+            'افضل خدمه وسرعه وأمانه 🔥❤️',
+            'ميه بالمية 💯🤍🤍',
+            'ثقة لا ابعد الحدود و رد سريع👏',
+            'خدمه سريعه وأمانه سهوله في تعامل',
+            'ماشاء الله عنكم صدق وخدمة رائعة❤️',
+            'سرعه امانه دقه',
+            'سريعه و امانه و ضمان ، وجهتي الاولى لشراء اي لعبه 😍❤️',
+            'خدمه ممتازة وسريعين بالرد وثقة 🔥❤️',
+            'يعطيكم العافية 10/10',
+            'ميه بالميه',
+            'سرعة امانة صدق تعامل ، استمر 🔥❤️',
+            '👏👏👏🙌🙌🔥',
+            'خدمة كثير قوية وامان عالي ثاني مرة بشتري من عندهم والمتجر بجنن',
+            'ولله الخدمات 100/10🔥❤️',
+            'ما شاءالله افضل متجر بيع العاب الصراحة تعامل وسرعة وجودة ولا اروع 🔥🔥',
+            'متجر مضمون + تعامل ورد سريع❤️❤️',
+            'ما شاء الله افضل متجر من جميع النواحي وخدمه بعد البيع ممتازة ❤️',
+            'افضل أسعار و خدمة ممتازه 💯',
+            'ثقه ١٠٠٪؜ والله❤️❤️❤️❤️.',
+            'ما شاء الله ثقة وسرعة وتعامل رائع❤️🔥',
+            'سرعه وامانه واسعار مناسبه وتعامل رائع وشب زي الورده 🔥❤️',
+            'امانة مضمون مصداقية عالية❤️',
+            'سرعة وأمانة وتعامل بجنن',
+            'اضمن واحسن استور بل مملكة حرفيا 🔥🔥',
+            'باختصار 💯',
+            'امانة وسرعة بالطلب❤️',
+            'سرعة في الرد و الأسعار ممتازة و أمانة 10/10',
+            'ثقه وامانه من اروع المتاجر🔥👍🏻',
+            'مصداقية وسرعة',
+            'خدمه 100%',
+            'ما شاء الله خدمة ولا اروع ومصداقية وسرعة في الرد اتمنى التوفيق والتقدم لكم 🌹',
+            'للامانه تعامل ولا اروع و مصادقيه 100%❤️🔥'
+        ];
+
+        const FAQS_AR = [
+            { q: 'كيف أؤكد طلبي بعد اختيار الألعاب؟', a: 'أضف الألعاب أو البكجات أو الاشتراكات التي تريدها إلى السلة، ثم اضغط على زر "طلب عبر واتساب" أو "طلب عبر إنستغرام" (يتم نسخ نص الطلب تلقائياً للصقه في رسائل إنستغرام DM). سنؤكد معك طريقة الدفع والتسليم فوراً.' },
+            { q: 'ما الفرق بين ستيم أوفلاين وستيم أونلاين؟', a: 'ستيم أوفلاين يمنحك حساباً رسمياً لتلعب طور القصة الكامل أوفلاين بحفظ خاص بك وبسعر رمزي. أما ستيم أونلاين فهو حساب رسمي كامل البيانات (يمكن تغيير الإيميل وكلمة المرور) للعب الأونلاين مع أصدقائك.' },
+            { q: 'كم يستغرق تسليم الطلب؟', a: 'التسليم سريع وعادة ما يتم خلال 5 إلى 15 دقيقة ضمن أوقات العمل اليومية (من 10 صباحاً حتى 11 مساءً).' },
+            { q: 'ما هي طرق الدفع المتاحة؟', a: 'نقبل الدفع المحلي في الأردن عبر (CliQ، Zain Cash، Orange Money، Umniah)، والدفع الدولي عبر PayPal.' }
+        ];
+
+        const FAQS_EN = [
+            { q: 'How do I confirm my order after choosing games?', a: 'Add the games, bundles, or subscriptions you want to the cart, then click "Order via WhatsApp" or "Order via Instagram" (your order text is automatically copied so you can paste it in Instagram DM). We will confirm your payment method and deliver immediately.' },
+            { q: 'What is the difference between Steam Offline and Steam Online?', a: 'Steam Offline gives you an official account to play the full story mode offline with your own local saves at a very low price. Steam Online is a full-access official account with changeable email and password for online multiplayer.' },
+            { q: 'How long does order delivery take?', a: 'Delivery is fast and usually takes between 5 to 15 minutes during working hours (10 AM to 11 PM).' },
+            { q: 'What payment methods are available?', a: 'We accept local payments in Jordan (CliQ, Zain Cash, Orange Money, Umniah) and international payments via PayPal.' }
+        ];
+
+        const I18N = {
+            ar: {
+                page_title: 'Ninja Store | متجر الألعاب الرقمية - ستيم أوفلاين وأونلاين',
+                brand_sub: 'متجر الألعاب الرقمية والاشتراكات',
+                nav_latest: 'الألعاب الحديثة',
+                nav_categories: 'الأقسام',
+                nav_reviews: 'تقييمات العملاء',
+                nav_faq: 'الأسئلة الشائعة',
+                cart: 'السلة',
+                mnav_home: 'الرئيسية',
+                mnav_latest: 'الحديثة',
+                mnav_categories: 'الأقسام',
+                mnav_reviews: 'التقييمات',
+                hero_badge: 'Ninja Store • تسليم سريع ومضمون 100%',
+                hero_title_1: 'ألعابك الرقمية',
+                hero_title_2: ' في مكان واحد',
+                hero_subtitle: 'أقوى ألعاب الـ PC حسابات ستيم أوفلاين، حسابات ستيم أونلاين كاملة البيانات، بكجات توفير، واشتراكات رقمية بأفضل الأسعار.',
+                search_placeholder: 'ابحث عن لعبة، بكج، أو اشتراك...',
+                stat_games: 'عرض ولعبة جاهزة',
+                stat_delivery_val: '5 - 15 د',
+                stat_delivery: 'سرعة التسليم',
+                stat_warranty: 'أمان وضمان كامل',
+                latest_title: 'الألعاب الحديثة',
+                latest_sub: 'أحدث الإضافات المختارة لك في الصفحة الرئيسية',
+                latest_empty: 'لا توجد ألعاب محددة في قسم الألعاب الحديثة حالياً.',
+                catalog_title: 'كتالوج الألعاب والاشتراكات',
+                sort_by: 'ترتيب حسب:',
+                sort_featured: 'الأكثر طلباً',
+                sort_price_asc: 'السعر: من الأقل للأعلى',
+                sort_price_desc: 'السعر: من الأعلى للأقل',
+                empty_no_products_title: 'لا توجد منتجات مضافة حالياً',
+                empty_no_products_desc: 'المتجر جاهز لإضافة قائمتك الجديدة من الألعاب والعروض.',
+                empty_title: 'لم نجد نتائج مطابقة لبحثك!',
+                empty_desc: 'جرب البحث باسم آخر أو تصفح الأقسام المتاحة.',
+                empty_btn: 'إغلاق التصفية',
+                reviews_badge: '★ 5.0 تقييمات موثقة من عملائنا',
+                reviews_title: 'تجارب لاعبين وثقوا بنا',
+                reviews_subtitle: 'آراء حقيقية لعملاء تعاملوا مع Ninja Store على منشورنا الرسمي في إنستغرام.',
+                reviews_ig_btn: 'شاهد التقييمات على Instagram',
+                reviews_verified: 'عميل موثق • Instagram',
+                reviews_show_all: (n) => `عرض جميع التقييمات (${n})`,
+                reviews_hide: 'إخفاء التقييمات الإضافية',
+                faq_badge: 'مركز المساعدة',
+                faq_title: 'الأسئلة الشائعة',
+                footer_desc: 'وجهتك الأولى لشراء ألعاب البي سي، حسابات ستيم أوفلاين وستيم أونلاين، البكجات، والاشتراكات بأفضل الأسعار وضمان كامل.',
+                footer_links: 'روابط سريعة',
+                footer_contact: 'تواصل معنا',
+                footer_wa: 'واتساب المتجر (0781361997)',
+                footer_ig: 'حساب Instagram',
+                footer_copy: '© 2026 متجر Ninja Store. جميع الحقوق محفوظة.',
+                cart_title: 'سلة المشتريات',
+                cart_items_count: (n) => `${n} منتجات في السلة`,
+                cart_empty_title: 'سلة المشتريات فارغة',
+                cart_empty_desc: 'اختر الألعاب أو الاشتراكات التي تعجبك وأضفها هنا.',
+                cart_total: 'المجموع الإجمالي:',
+                cart_wa_btn: 'طلب عبر واتساب',
+                cart_ig_btn: 'طلب عبر إنستغرام',
+                cart_copy_btn: 'نسخ نص الطلب',
+                price_label: 'السعر',
+                details_btn: 'التفاصيل',
+                add_cart_btn: '+ السلة',
+                modal_platform: 'المنصة',
+                modal_warranty: 'الضمان والتسليم',
+                modal_warranty_val: 'تسليم سريع وضمان كامل',
+                modal_final_price: 'السعر النهائي',
+                modal_add_btn: 'إضافة إلى السلة',
+                results_count: (shown, total) => `يتم عرض ${shown} من أصل ${total} منتج`,
+                toast_added: (title) => `تمت إضافة "${title}" إلى السلة`,
+                toast_empty_cart: 'السلة فارغة! أضف منتجاً واحداً على الأقل.',
+                toast_copied: 'تم نسخ تفاصيل طلبك إلى الحافظة!',
+                toast_copied_ig: 'تم نسخ نص الطلب! الصقه في رسائل إنستغرام لإتمام الطلب.',
+                toast_currency: (c) => `تم تغيير العملة إلى ${c}`,
+                toast_lang: 'تم تحويل اللغة إلى العربية',
+                order_greeting: 'مرحباً Ninja Store، أرغب بطلب المنتجات التالية:',
+                order_total: 'المجموع الإجمالي:',
+                cat_labels: { 'ستيم أوفلاين': 'ستيم أوفلاين', 'ستيم أونلاين': 'ستيم أونلاين', 'بكجات': 'بكجات', 'اشتراكات وبرامج': 'اشتراكات وبرامج' }
+            },
+            en: {
+                page_title: 'Ninja Store | Digital Games Store - Steam Offline & Online',
+                brand_sub: 'Digital Games & Subscriptions Store',
+                nav_latest: 'Latest Games',
+                nav_categories: 'Categories',
+                nav_reviews: 'Reviews',
+                nav_faq: 'FAQ',
+                cart: 'Cart',
+                mnav_home: 'Home',
+                mnav_latest: 'Latest',
+                mnav_categories: 'Categories',
+                mnav_reviews: 'Reviews',
+                hero_badge: 'Ninja Store • Fast & 100% Guaranteed Delivery',
+                hero_title_1: 'Your Digital Games',
+                hero_title_2: ' In One Place',
+                hero_subtitle: 'Top PC games, Steam Offline accounts, full-access Steam Online accounts, value bundles, and digital subscriptions at the best prices.',
+                search_placeholder: 'Search for a game, bundle, or subscription...',
+                stat_games: 'Games & Offers Ready',
+                stat_delivery_val: '5 - 15 min',
+                stat_delivery: 'Delivery Speed',
+                stat_warranty: 'Safe & Guaranteed',
+                latest_title: 'Latest Games',
+                latest_sub: 'Newest picks featured on the home page',
+                latest_empty: 'No games are currently selected in Latest Games.',
+                catalog_title: 'Games & Subscriptions Catalog',
+                sort_by: 'Sort by:',
+                sort_featured: 'Featured',
+                sort_price_asc: 'Price: Low to High',
+                sort_price_desc: 'Price: High to Low',
+                empty_no_products_title: 'No products added yet',
+                empty_no_products_desc: 'The store is ready for your new list of games and offers.',
+                empty_title: 'No matching results found!',
+                empty_desc: 'Try searching with another keyword or browse the categories.',
+                empty_btn: 'Clear Filter',
+                reviews_badge: '★ 5.0 Verified Customer Reviews',
+                reviews_title: 'Trusted by Gamers',
+                reviews_subtitle: 'Real feedback from customers who ordered from Ninja Store on our official Instagram post.',
+                reviews_ig_btn: 'View Reviews on Instagram',
+                reviews_verified: 'Verified Customer • Instagram',
+                reviews_show_all: (n) => `Show All Reviews (${n})`,
+                reviews_hide: 'Show Less Reviews',
+                faq_badge: 'Help Center',
+                faq_title: 'Frequently Asked Questions',
+                footer_desc: 'Your #1 destination for PC games, Steam Offline & Online accounts, bundles, and subscriptions with full warranty.',
+                footer_links: 'Quick Links',
+                footer_contact: 'Contact Us',
+                footer_wa: 'WhatsApp (0781361997)',
+                footer_ig: 'Instagram Page',
+                footer_copy: '© 2026 Ninja Store. All rights reserved.',
+                cart_title: 'Shopping Cart',
+                cart_items_count: (n) => `${n} item(s) in cart`,
+                cart_empty_title: 'Your cart is empty',
+                cart_empty_desc: 'Browse our games and subscriptions and add your favorites here.',
+                cart_total: 'Total:',
+                cart_wa_btn: 'Order via WhatsApp',
+                cart_ig_btn: 'Order via Instagram',
+                cart_copy_btn: 'Copy Order Text',
+                price_label: 'Price',
+                details_btn: 'Details',
+                add_cart_btn: '+ Cart',
+                modal_platform: 'Platform',
+                modal_warranty: 'Warranty & Delivery',
+                modal_warranty_val: 'Fast delivery & full warranty',
+                modal_final_price: 'Final Price',
+                modal_add_btn: 'Add to Cart',
+                results_count: (shown, total) => `Showing ${shown} of ${total} products`,
+                toast_added: (title) => `"${title}" added to cart`,
+                toast_empty_cart: 'Cart is empty! Add at least one item.',
+                toast_copied: 'Order details copied to clipboard!',
+                toast_copied_ig: 'Order copied! Paste it in Instagram DM to complete your order.',
+                toast_currency: (c) => `Currency changed to ${c}`,
+                toast_lang: 'Language switched to English',
+                order_greeting: 'Hello Ninja Store, I would like to order the following items:',
+                order_total: 'Total:',
+                cat_labels: { 'ستيم أوفلاين': 'Steam Offline', 'ستيم أونلاين': 'Steam Online', 'بكجات': 'Bundles', 'اشتراكات وبرامج': 'Subscriptions & Apps' }
+            }
+        };
+
+        const STEAM_APP_IDS = {
+            '1451689': 1250410, '1408313': 1551360, '1644849': 227300,
+            '1530039': 203160, '1217522': 1057090, '1462554': 250320,
+            '1293666': 238320, '1292810': 997070, '1606085': 1942280,
+            '1605889': 391720, '1623036': 49520, '1301369': 2050650,
+            '1407618': 1017180, '1604978': 108600, '1398960': 1293830,
+            '1604432': 477160, '1606141': 2144740, '1604323': 500,
+            '1604518': 289070, '1604915': 1475810, '1473094': 412020,
+            '1605803': 870780, '1641097': 952060, '1623002': 986130,
+            '1622904': 516750, '1604282': 218620, '1605638': 690790,
+            '1605599': 899770, '1604814': 648800, '1622862': 2437330,
+            '1604888': 534380, '1623047': 2456740, '1491344': 1971870,
+            '1606243': 949230, '1604598': 294100, '1605244': 1326470,
+            '1605137': 1657630, '1604633': 242760, '1431264': 1426210,
+            '1425543': 379430, '1499041': 1222700, '1534354': 2001120,
+            '1622985': 2395980, '1622894': 2835570, '1604676': 239140,
+            '1701626': 409710, '1440445': 284160, '1480175': 268910,
+            '1604387': 550, '1604565': 594570, '1604728': 1817190,
+            '1604773': 739630, '1604859': 597820, '1604952': 1196590,
+            '1605058': 305620, '1605098': 1680880, '1605205': 668580,
+            '1046193': 1259420, '1301653': 570940, '1046199': 582010,
+            '1421141': 227300, '1046190': 1627720, '1046189': 489830,
+            '1408334': 12200, '1046188': 1771300, '1041771': 814380,
+            '1046186': 2124490, '1046175': 335300, '1046187': 1222140,
+            '1408438': 322170, '1046116': 990080, '1046173': 374320,
+            '1046183': 1903340, '1046184': 367520, '1408336': 307690,
+            '1041708': 2215430, '1046178': 860510, '1046172': 2322010,
+            '1046171': 1593500, '1046170': 1551360, '1041710': 1245620,
+            '1046155': 2315690, '1041720': 2651280, '1041736': 2531310,
+            '1046169': 1091500, '1041813': 292030, '1041713': 2358720,
+            '1046182': 424840, '1046205': 1182900, '1041714': 1659420,
+            '1046078': 2050650, '1407998': 883710, '1706374': 2669320,
+            '1539938': 1938090, '1301657': 1551360, '1706381': 3405690,
+            '1041697': 3321460, '1041705': 2638890, '1041702': 870780,
+            '1731181': 2129530, '1407948': 2129530, '1046185': 2947440,
+            '1046176': 1392860, '1041704': 3768760, '1041759': 1941540,
+            '1041791': 3357650, '1041830': 1110910
+        };
+
+        let currentLang = 'ar';
+        let currentCurrency = 'JOD';
+        let activeCategory = null;
+        let searchQuery = '';
+        let sortOption = 'featured';
+        let showAllReviews = false;
+        let cart = [];
+        let toastTimer = null;
+
+        const STORAGE_KEY = 'ninja_store_products_v1';
+        const DEFAULT_PRODUCTS = JSON.parse(JSON.stringify(PRODUCTS));
+
+        function getProductImageUrl(product) {
+            if (product.imageUrl && product.imageUrl.trim() !== '') return product.imageUrl.trim();
+            const appId = product.steamAppId || STEAM_APP_IDS[String(product.id)];
+            return appId ? `https://cdn.akamai.steamstatic.com/steam/apps/${appId}/header.jpg` : '';
+        }
+
+        function loadProductsFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length) {
+                        PRODUCTS.length = 0;
+                        parsed.forEach(p => PRODUCTS.push(p));
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function saveProductsToStorage() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(PRODUCTS)); } catch (e) {}
+        }
+
+        function t(key) { return I18N[currentLang][key] ?? key; }
+        function formatPrice(priceJod) {
+            const val = currentCurrency === 'USD' ? priceJod * 1.41 : priceJod;
+            return `${val.toFixed(2)} ${currentCurrency}`;
+        }
+
+        function getCategoryBadgeStyle(category) {
+            if (category === 'ستيم أوفلاين') return 'bg-red-500/20 text-red-300 border-red-500/40';
+            if (category === 'ستيم أونلاين') return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+            if (category === 'بكجات') return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+            return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        }
+
+        function getCategoryTabStyle(category, isActive) {
+            if (category === 'ستيم أوفلاين') {
+                return isActive
+                    ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white border-red-300/60 shadow-lg shadow-red-600/30'
+                    : 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border-red-500/40';
+            }
+            if (category === 'ستيم أونلاين') {
+                return isActive
+                    ? 'bg-gradient-to-r from-sky-600 to-blue-500 text-white border-sky-300/60 shadow-lg shadow-sky-600/30'
+                    : 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border-sky-500/40';
+            }
+            if (category === 'بكجات') {
+                return isActive
+                    ? 'bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white border-purple-300/60 shadow-lg shadow-purple-600/30'
+                    : 'bg-purple-500/15 hover:bg-purple-500/25 text-purple-300 border-purple-500/40';
+            }
+            return isActive
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white border-emerald-300/60 shadow-lg shadow-emerald-600/30'
+                : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/40';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function copyTextToClipboard(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function matchProductSearch(p, query) {
+            if (!query) return true;
+            const hay = `${p.title || ''} ${p.category || ''} ${p.badge || ''} ${p.desc || ''}`.toLowerCase();
+            const terms = query.split(/\s+/).filter(Boolean);
+            return terms.every(term => hay.includes(term));
+        }
+
+        function buildProductCard(product) {
+            const badgeStyle = getCategoryBadgeStyle(product.category);
+            const catLabel = I18N[currentLang].cat_labels[product.category] || product.category;
+            const imgUrl = getProductImageUrl(product);
+            return `
+                <article class="card-surface rounded-2xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-40 sm:h-44 bg-gradient-to-br ${product.accent || 'from-slate-800 to-slate-900'} p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden cursor-pointer open-detail-trigger" data-id="${product.id}">
+                            ${imgUrl ? `<img src="${imgUrl}" alt="${product.title}" loading="lazy" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300">` : ''}
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/45 pointer-events-none"></div>
+                            <div class="relative z-10 flex items-center justify-between gap-2">
+                                <span class="text-[10px] sm:text-[11px] font-extrabold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border backdrop-blur-md ${badgeStyle}">${catLabel}</span>
+                                <span class="text-[9px] sm:text-[10px] font-extrabold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-black/60 text-white border border-white/15 backdrop-blur-sm truncate max-w-[45%]">${product.badge || 'PC'}</span>
+                            </div>
+                            <h3 class="relative z-10 text-base sm:text-lg font-black text-white leading-snug drop-shadow-md line-clamp-2">${product.title}</h3>
+                        </div>
+                    </div>
+                    <div class="px-3.5 sm:px-4 py-3 sm:py-3.5 border-t border-white/5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-slate-400 block font-semibold">${t('price_label')}</span>
+                            <span class="text-base sm:text-lg font-black text-white whitespace-nowrap">${formatPrice(product.priceJod)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                            <button data-id="${product.id}" class="open-detail-trigger px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-[11px] sm:text-xs font-bold transition-colors">${t('details_btn')}</button>
+                            <button data-id="${product.id}" class="add-to-cart-btn btn-neon px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-white text-[11px] sm:text-xs font-extrabold shadow-md active:scale-95">${t('add_cart_btn')}</button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function bindCardEvents(container) {
+            container.querySelectorAll('.add-to-cart-btn').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.id)));
+            container.querySelectorAll('.open-detail-trigger').forEach(el => el.addEventListener('click', () => openProductModal(el.dataset.id)));
+        }
+
+        function renderLatestGames() {
+            const latestGrid = document.getElementById('latest-games-grid');
+            const latestEmpty = document.getElementById('latest-empty-state');
+            if (!latestGrid || !latestEmpty) return;
+
+            const latestItems = PRODUCTS.filter(p => p.latest === true);
+            if (latestItems.length === 0) {
+                latestGrid.innerHTML = '';
+                latestEmpty.textContent = t('latest_empty');
+                latestEmpty.classList.remove('hidden');
+                return;
+            }
+            latestEmpty.classList.add('hidden');
+            latestGrid.innerHTML = latestItems.map(buildProductCard).join('');
+            bindCardEvents(latestGrid);
+        }
+
+        function renderCategories() {
+            const categoryPillsEl = document.getElementById('category-pills');
+            if (!categoryPillsEl) return;
+
+            categoryPillsEl.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const count = PRODUCTS.filter(p => p.category === cat.id).length;
+                const label = I18N[currentLang].cat_labels[cat.id] || cat.label;
+                const icon = CATEGORY_ICONS[cat.id] || '';
+
+                return `
+                    <button data-cat="${cat.id}"
+                        class="cat-pill shrink-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-extrabold transition-all border ${getCategoryTabStyle(cat.id, isActive)}">
+                        ${icon}
+                        <span>${label}</span>
+                        <span class="text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 rounded-full ${isActive ? 'bg-black/25 text-white' : 'bg-black/25 text-current'}">${count}</span>
+                        ${isActive ? `<span class="ml-0.5 px-1.5 py-0.5 rounded-md bg-black/30 hover:bg-black/50 text-[10px] leading-none" data-close="1">✕</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            categoryPillsEl.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const clickedClose = e.target.closest('[data-close="1"]');
+                    if (clickedClose || activeCategory === btn.dataset.cat) {
+                        activeCategory = null;
+                    } else {
+                        activeCategory = btn.dataset.cat;
+                    }
+                    renderCategories();
+                    renderProducts();
+                });
+            });
+        }
+
+        function renderProducts() {
+            const header = document.getElementById('catalog-header');
+            const titleText = document.getElementById('catalog-title-text');
+            const closeBtn = document.getElementById('close-category-btn');
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const statCount = document.getElementById('stat-products-count');
+
+            if (statCount) statCount.textContent = PRODUCTS.length;
+
+            const shouldShowCatalog = Boolean(activeCategory || searchQuery);
+            if (!shouldShowCatalog) {
+                header.classList.add('hidden');
+                header.classList.remove('flex');
+                grid.classList.add('hidden');
+                grid.classList.remove('grid');
+                emptyState.classList.add('hidden');
+                return;
+            }
+
+            let list = PRODUCTS.filter(p => {
+                const matchCat = !activeCategory || p.category === activeCategory;
+                const matchSearch = matchProductSearch(p, searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (sortOption === 'price-asc') list.sort((a, b) => a.priceJod - b.priceJod);
+            if (sortOption === 'price-desc') list.sort((a, b) => b.priceJod - a.priceJod);
+
+            header.classList.remove('hidden');
+            header.classList.add('flex');
+            if (titleText) {
+                titleText.textContent = activeCategory
+                    ? (I18N[currentLang].cat_labels[activeCategory] || activeCategory)
+                    : t('catalog_title');
+            }
+            if (closeBtn) closeBtn.classList.toggle('hidden', !activeCategory && !searchQuery);
+            if (resultsCount) resultsCount.textContent = I18N[currentLang].results_count(list.length, PRODUCTS.length);
+
+            if (list.length === 0) {
+                grid.classList.add('hidden');
+                grid.classList.remove('grid');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.classList.add('grid');
+            grid.innerHTML = list.map(buildProductCard).join('');
+            bindCardEvents(grid);
+        }
+
+        function renderReviews() {
+            const reviewsGrid = document.getElementById('reviews-grid');
+            const toggleBtn = document.getElementById('toggle-reviews-btn');
+            if (!reviewsGrid || !toggleBtn) return;
+
+            const visible = showAllReviews ? REVIEWS : REVIEWS.slice(0, 6);
+            reviewsGrid.innerHTML = visible.map(text => `
+                <div class="card-surface p-4 sm:p-5 rounded-2xl border border-white/10 flex flex-col justify-between gap-3 sm:gap-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5 sm:mb-3 flex-wrap">
+                            <span class="text-amber-400 text-xs sm:text-sm tracking-wider">★★★★★</span>
+                            <span class="text-[10px] sm:text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full border border-emerald-500/20">✓ ${t('reviews_verified')}</span>
+                        </div>
+                        <p class="text-slate-200 text-xs sm:text-sm leading-relaxed font-medium break-words">${text}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            toggleBtn.textContent = showAllReviews ? t('reviews_hide') : I18N[currentLang].reviews_show_all(REVIEWS.length);
+        }
+
+        function renderFaqs() {
+            const faqList = document.getElementById('faq-list');
+            if (!faqList) return;
+            const activeFaqs = currentLang === 'en' ? FAQS_EN : FAQS_AR;
+            faqList.innerHTML = activeFaqs.map((item, idx) => `
+                <div class="card-surface rounded-2xl border border-white/10 overflow-hidden">
+                    <button class="faq-toggle w-full p-4 sm:p-5 ${currentLang === 'en' ? 'text-left' : 'text-right'} flex items-center justify-between gap-3 sm:gap-4 font-extrabold text-white text-xs sm:text-base hover:text-red-400 transition-colors" data-idx="${idx}">
+                        <span>${item.q}</span>
+                        <span class="faq-icon text-blue-400 text-lg sm:text-xl font-black transition-transform shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer hidden px-4 sm:px-5 pb-4 sm:pb-5 text-slate-300 text-xs sm:text-sm leading-relaxed border-t border-white/5 pt-3">${item.a}</div>
+                </div>
+            `).join('');
+
+            faqList.querySelectorAll('.faq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const answer = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isOpen = !answer.classList.contains('hidden');
+                    answer.classList.toggle('hidden');
+                    icon.textContent = isOpen ? '+' : '−';
+                });
+            });
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => String(p.id) === String(productId));
+            if (!product) return;
+            const existing = cart.find(item => String(item.id) === String(productId));
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+            updateCartUI();
+            showToast(I18N[currentLang].toast_added(product.title));
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const mobileBadge = document.getElementById('mobile-bottom-cart-badge');
+            const countText = document.getElementById('cart-items-count-text');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalJod = cart.reduce((sum, item) => sum + (item.priceJod * item.qty), 0);
+
+            if (badge) badge.textContent = totalQty;
+            if (mobileBadge) {
+                mobileBadge.textContent = totalQty;
+                mobileBadge.classList.toggle('hidden', totalQty === 0);
+                mobileBadge.classList.toggle('inline-flex', totalQty > 0);
+            }
+            if (countText) countText.textContent = I18N[currentLang].cart_items_count(totalQty);
+            if (totalEl) totalEl.textContent = formatPrice(totalJod);
+
+            if (!container) return;
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-14 text-slate-400"><p class="font-bold text-sm sm:text-base text-slate-300 mb-1">${t('cart_empty_title')}</p><p class="text-xs">${t('cart_empty_desc')}</p></div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="p-3 sm:p-3.5 rounded-2xl bg-[#0F172A] border border-white/10 flex items-center justify-between gap-2.5 sm:gap-3">
+                    <div class="min-w-0">
+                        <h4 class="text-xs sm:text-sm font-extrabold text-white truncate">${item.title}</h4>
+                        <p class="text-[11px] sm:text-xs text-blue-400 font-bold mt-0.5">${formatPrice(item.priceJod)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button class="cart-dec w-7 h-7 rounded-lg bg-white/10 text-white font-bold" data-id="${item.id}">-</button>
+                        <span class="text-xs sm:text-sm font-black w-5 text-center">${item.qty}</span>
+                        <button class="cart-inc w-7 h-7 rounded-lg bg-white/10 text-white font-bold" data-id="${item.id}">+</button>
+                        <button class="cart-rem text-red-400 hover:text-red-300 px-1 font-bold" data-id="${item.id}">✕</button>
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('.cart-inc').forEach(b => b.addEventListener('click', () => { const it = cart.find(i => String(i.id) === b.dataset.id); if (it) it.qty++; updateCartUI(); }));
+            container.querySelectorAll('.cart-dec').forEach(b => b.addEventListener('click', () => { const it = cart.find(i => String(i.id) === b.dataset.id); if (it) { it.qty--; if (it.qty <= 0) cart = cart.filter(i => String(i.id) !== b.dataset.id); } updateCartUI(); }));
+            container.querySelectorAll('.cart-rem').forEach(b => b.addEventListener('click', () => { cart = cart.filter(i => String(i.id) !== b.dataset.id); updateCartUI(); }));
+        }
+
+        function buildOrderMessage() {
+            const totalJod = cart.reduce((sum, item) => sum + (item.priceJod * item.qty), 0);
+            const lines = cart.map(item => `• ${item.title} (x${item.qty}) — ${formatPrice(item.priceJod * item.qty)}`);
+            return `${t('order_greeting')}\n\n${lines.join('\n')}\n\n${t('order_total')} ${formatPrice(totalJod)}`;
+        }
+
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => String(p.id) === String(productId));
+            const modal = document.getElementById('product-modal');
+            const body = document.getElementById('product-modal-body');
+            if (!product || !modal || !body) return;
+
+            const catLabel = I18N[currentLang].cat_labels[product.category] || product.category;
+            const imgUrl = getProductImageUrl(product);
+            body.innerHTML = `
+                <div class="relative h-44 sm:h-56 bg-gradient-to-br ${product.accent || 'from-slate-800 to-slate-900'} overflow-hidden">
+                    ${imgUrl ? `<img src="${imgUrl}" alt="${product.title}" onerror="this.remove()" class="w-full h-full object-cover">` : ''}
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0C1324] via-black/30 to-transparent"></div>
+                </div>
+                <div class="p-4 sm:p-8 pt-3 sm:pt-4 space-y-4 sm:space-y-5">
+                    <div>
+                        <span class="text-[11px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1 rounded-full border ${getCategoryBadgeStyle(product.category)}">${catLabel}</span>
+                        <h3 class="text-lg sm:text-2xl font-black text-white mt-2.5 sm:mt-3 leading-snug">${product.title}</h3>
+                    </div>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${product.desc || ''}</p>
+                    <div class="grid grid-cols-2 gap-2.5 sm:gap-3 text-[11px] sm:text-xs">
+                        <div class="p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">${t('modal_platform')}</span><span class="font-bold text-white">${product.badge || 'PC / Steam'}</span></div>
+                        <div class="p-2.5 sm:p-3 rounded-xl bg-white/5 border border-white/10"><span class="text-slate-400 block">${t('modal_warranty')}</span><span class="font-bold text-emerald-400">${t('modal_warranty_val')}</span></div>
+                    </div>
+                    <div class="pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between gap-3 sm:gap-4">
+                        <div><span class="text-[11px] sm:text-xs text-slate-400 block">${t('modal_final_price')}</span><span class="text-xl sm:text-2xl font-black text-white">${formatPrice(product.priceJod)}</span></div>
+                        <button id="modal-add-btn" class="btn-neon px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-white font-extrabold text-xs sm:text-sm">${t('modal_add_btn')}</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-add-btn').addEventListener('click', () => { addToCart(product.id); modal.classList.add('hidden'); modal.classList.remove('flex'); });
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function applyLanguage() {
+            const isEn = currentLang === 'en';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+            document.title = t('page_title');
+            document.getElementById('lang-toggle-label').textContent = isEn ? 'AR' : 'EN';
+            const searchEl = document.getElementById('search-input');
+            if (searchEl) searchEl.placeholder = t('search_placeholder');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (typeof I18N[currentLang][key] === 'string') el.textContent = I18N[currentLang][key];
+            });
+
+            renderLatestGames();
+            renderCategories();
+            renderProducts();
+            renderReviews();
+            renderFaqs();
+            updateCartUI();
+        }
+
+        // Search & Live Suggestions
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const searchSuggestions = document.getElementById('search-suggestions');
+
+        function renderSearchSuggestions() {
+            if (!searchSuggestions) return;
+            if (!searchQuery) {
+                searchSuggestions.classList.add('hidden');
+                searchSuggestions.innerHTML = '';
+                return;
+            }
+            const matches = PRODUCTS.filter(p => matchProductSearch(p, searchQuery)).slice(0, 6);
+            if (matches.length === 0) {
+                searchSuggestions.innerHTML = `<div class="p-4 text-center text-xs sm:text-sm text-slate-400 font-bold">لا توجد نتائج مطابقة لـ "${searchQuery}"</div>`;
+            } else {
+                searchSuggestions.innerHTML = matches.map(p => {
+                    const img = getProductImageUrl(p);
+                    const catLabel = I18N[currentLang].cat_labels[p.category] || p.category;
+                    return `
+                        <button type="button" class="search-suggestion-item w-full p-2.5 sm:p-3 flex items-center justify-between gap-3 hover:bg-white/10 transition-colors border-b border-white/5 last:border-b-0 ${currentLang === 'en' ? 'text-left' : 'text-right'}" data-id="${p.id}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-14 h-9 rounded-lg bg-slate-800 overflow-hidden shrink-0">
+                                    ${img ? `<img src="${img}" alt="" class="w-full h-full object-cover" onerror="this.remove()">` : ''}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs sm:text-sm font-extrabold text-white truncate">${p.title}</p>
+                                    <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">${catLabel}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs sm:text-sm font-black text-blue-400 shrink-0">${formatPrice(p.priceJod)}</span>
+                        </button>
+                    `;
+                }).join('') + `
+                    <button type="button" id="view-all-search-results-btn" class="w-full py-2.5 px-3 bg-white/5 hover:bg-white/10 text-center text-xs font-extrabold text-blue-300 transition-colors">
+                        عرض جميع النتائج في الكتالوج
+                    </button>
+                `;
+            }
+            searchSuggestions.classList.remove('hidden');
+
+            searchSuggestions.querySelectorAll('.search-suggestion-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    searchSuggestions.classList.add('hidden');
+                    openProductModal(btn.dataset.id);
+                });
+            });
+            const viewAllBtn = document.getElementById('view-all-search-results-btn');
+            if (viewAllBtn) {
+                viewAllBtn.addEventListener('click', () => {
+                    searchSuggestions.classList.add('hidden');
+                    activeCategory = null;
+                    renderCategories();
+                    renderProducts();
+                    document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', searchQuery === '');
+                renderSearchSuggestions();
+                renderProducts();
+            });
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && searchQuery) {
+                    e.preventDefault();
+                    if (searchSuggestions) searchSuggestions.classList.add('hidden');
+                    activeCategory = null;
+                    renderCategories();
+                    renderProducts();
+                    document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+                } else if (e.key === 'Escape') {
+                    if (searchSuggestions) searchSuggestions.classList.add('hidden');
+                }
+            });
+        }
+        document.addEventListener('click', (e) => {
+            if (searchSuggestions && !e.target.closest('#search-input') && !e.target.closest('#search-suggestions')) {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+        if (clearSearchBtn) {
+            clearSearchBtn.addEventListener('click', () => {
+                searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderSearchSuggestions();
+                renderProducts();
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('close-category-btn').addEventListener('click', () => {
+            activeCategory = null;
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            renderSearchSuggestions();
+            renderCategories();
+            renderProducts();
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            activeCategory = null;
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            renderSearchSuggestions();
+            renderCategories();
+            renderProducts();
+        });
+
+        document.getElementById('currency-select').addEventListener('change', (e) => {
+            currentCurrency = e.target.value;
+            renderLatestGames();
+            renderProducts();
+            updateCartUI();
+            showToast(I18N[currentLang].toast_currency(currentCurrency));
+        });
+
+        document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            applyLanguage();
+            showToast(t('toast_lang'));
+        });
+
+        document.getElementById('toggle-reviews-btn').addEventListener('click', () => { showAllReviews = !showAllReviews; renderReviews(); });
+        document.getElementById('sort-select').addEventListener('change', (e) => { sortOption = e.target.value; renderProducts(); });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); });
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); }));
+
+        const cartOverlay = document.getElementById('cart-drawer-overlay');
+        document.getElementById('open-cart-btn').addEventListener('click', () => { cartOverlay.classList.remove('hidden'); updateCartUI(); });
+        const mobileBottomCartBtn = document.getElementById('mobile-bottom-cart-btn');
+        if (mobileBottomCartBtn) mobileBottomCartBtn.addEventListener('click', () => { cartOverlay.classList.remove('hidden'); updateCartUI(); });
+        document.getElementById('close-cart-btn').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+        cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) cartOverlay.classList.add('hidden'); });
+
+        const productModal = document.getElementById('product-modal');
+        document.getElementById('close-product-modal').addEventListener('click', () => { productModal.classList.add('hidden'); productModal.classList.remove('flex'); });
+        productModal.addEventListener('click', (e) => { if (e.target === productModal) { productModal.classList.add('hidden'); productModal.classList.remove('flex'); } });
+
+        document.getElementById('whatsapp-checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return showToast(t('toast_empty_cart'));
+            window.open(`https://wa.me/962781361997?text=${encodeURIComponent(buildOrderMessage())}`, '_blank');
+        });
+        document.getElementById('instagram-checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return showToast(t('toast_empty_cart'));
+            copyTextToClipboard(buildOrderMessage());
+            showToast(t('toast_copied_ig'));
+            window.open('https://www.instagram.com/ninjastore_jo/', '_blank');
+        });
+        document.getElementById('copy-order-direct-btn').addEventListener('click', () => {
+            if (cart.length === 0) return showToast(t('toast_empty_cart'));
+            copyTextToClipboard(buildOrderMessage());
+            showToast(t('toast_copied'));
+        });
+
+        // Floating Support Widget Logic
+        const supportToggleBtn = document.getElementById('support-toggle-btn');
+        const supportPopover = document.getElementById('support-popover');
+        const closeSupportPopover = document.getElementById('close-support-popover');
+        if (supportToggleBtn && supportPopover) {
+            supportToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                supportPopover.classList.toggle('hidden');
+            });
+            if (closeSupportPopover) {
+                closeSupportPopover.addEventListener('click', () => supportPopover.classList.add('hidden'));
+            }
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#floating-support-widget')) {
+                    supportPopover.classList.add('hidden');
+                }
+            });
+        }
+
+        // Boot
+        loadProductsFromStorage();
+        applyLanguage();
+
+        fetch('./products.json', { cache: 'no-store' })
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => {
+                if (Array.isArray(data) && data.length > 0) {
+                    PRODUCTS.length = 0;
+                    data.forEach(p => PRODUCTS.push(p));
+                    renderLatestGames();
+                    renderCategories();
+                    renderProducts();
+                }
+            })
+            .catch(() => {});
+
+        // Admin Panel
+        const adminModal = document.getElementById('admin-modal');
+        const adminForm = document.getElementById('admin-product-form');
+        const adminEditId = document.getElementById('admin-edit-id');
+        const adminTitle = document.getElementById('admin-title');
+        const adminCategory = document.getElementById('admin-category');
+        const adminPrice = document.getElementById('admin-price');
+        const adminBadge = document.getElementById('admin-badge');
+        const adminLatest = document.getElementById('admin-latest');
+        const adminImageFile = document.getElementById('admin-image-file');
+        const adminImageUrl = document.getElementById('admin-image-url');
+        const adminSteamId = document.getElementById('admin-steam-id');
+        let uploadedImageDataUrl = '';
+        const adminDesc = document.getElementById('admin-desc');
+        const adminFormTitle = document.getElementById('admin-form-title');
+        const adminDeleteFormBtn = document.getElementById('admin-delete-form-btn');
+        const adminCancelEditBtn = document.getElementById('admin-cancel-edit-btn');
+        const adminSearch = document.getElementById('admin-search');
+        const adminImgPreview = document.getElementById('admin-img-preview');
+        const adminImgPlaceholder = document.getElementById('admin-img-placeholder');
+
+        function updateAdminImagePreview() {
+            const finalSrc = uploadedImageDataUrl || adminImageUrl.value.trim() || (adminSteamId.value.trim() ? `https://cdn.akamai.steamstatic.com/steam/apps/${adminSteamId.value.trim()}/header.jpg` : '');
+            if (finalSrc) {
+                adminImgPreview.src = finalSrc;
+                adminImgPreview.classList.remove('hidden');
+                adminImgPlaceholder.classList.add('hidden');
+            } else {
+                adminImgPreview.classList.add('hidden');
+                adminImgPlaceholder.classList.remove('hidden');
+            }
+        }
+
+        adminImageFile.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { uploadedImageDataUrl = ev.target.result || ''; adminImageUrl.value = ''; updateAdminImagePreview(); };
+            reader.readAsDataURL(file);
+        });
+        adminImageUrl.addEventListener('input', () => { if (adminImageUrl.value.trim()) { uploadedImageDataUrl = ''; adminImageFile.value = ''; } updateAdminImagePreview(); });
+        adminSteamId.addEventListener('input', updateAdminImagePreview);
+
+        function resetAdminForm() {
+            adminForm.reset();
+            uploadedImageDataUrl = '';
+            adminEditId.value = '';
+            adminFormTitle.textContent = '➕ إضافة منتج جديد';
+            adminDeleteFormBtn.classList.add('hidden');
+            adminCancelEditBtn.classList.add('hidden');
+            updateAdminImagePreview();
+        }
+
+        function renderAdminList() {
+            const listEl = document.getElementById('admin-products-list');
+            const badge = document.getElementById('admin-count-badge');
+            const latestBadge = document.getElementById('admin-latest-count-badge');
+            const latestCount = PRODUCTS.filter(p => p.latest === true).length;
+            if (badge) badge.textContent = `${PRODUCTS.length} منتج`;
+            if (latestBadge) latestBadge.textContent = `★ ${latestCount} حديثة`;
+
+            const q = adminSearch.value.trim().toLowerCase();
+            const filtered = PRODUCTS.filter(p => !q || p.title.toLowerCase().includes(q) || String(p.id).includes(q));
+
+            listEl.innerHTML = filtered.map(p => {
+                const img = getProductImageUrl(p);
+                const isLatest = p.latest === true;
+                return `
+                    <div class="p-2.5 sm:p-3 rounded-xl bg-[#0F172A] border border-white/10 flex items-center justify-between gap-2.5 sm:gap-3">
+                        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                            <div class="w-14 sm:w-16 h-9 sm:h-10 rounded-lg bg-slate-800 overflow-hidden shrink-0 flex items-center justify-center text-[10px] text-slate-500">${img ? `<img src="${img}" alt="" class="w-full h-full object-cover" onerror="this.remove()">` : 'بدون'}</div>
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-white truncate">${p.title}</p>
+                                <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">${p.category} • <span class="text-blue-400 font-bold">${Number(p.priceJod).toFixed(2)} JOD</span></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                            <button class="admin-latest-btn px-2 py-1.5 rounded-lg border text-[10px] sm:text-[11px] font-bold transition-colors ${isLatest ? 'bg-amber-500/25 border-amber-500/50 text-amber-300' : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'}" data-id="${p.id}">
+                                ${isLatest ? '★ حديثة' : '☆ حديثة'}
+                            </button>
+                            <button class="admin-edit-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/35 text-blue-300 text-[11px] sm:text-xs font-bold" data-id="${p.id}">تعديل</button>
+                            <button class="admin-del-btn px-2 sm:px-2.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 text-[11px] sm:text-xs font-bold" data-id="${p.id}">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('.admin-latest-btn').forEach(btn => btn.addEventListener('click', () => {
+                const p = PRODUCTS.find(x => String(x.id) === btn.dataset.id);
+                if (!p) return;
+                p.latest = !(p.latest === true);
+                saveProductsToStorage();
+                renderAdminList();
+                renderLatestGames();
+                showToast(p.latest ? `تمت إضافة "${p.title}" للألعاب الحديثة` : `تمت إزالة "${p.title}" من الألعاب الحديثة`);
+            }));
+
+            listEl.querySelectorAll('.admin-edit-btn').forEach(btn => btn.addEventListener('click', () => {
+                const p = PRODUCTS.find(x => String(x.id) === btn.dataset.id);
+                if (!p) return;
+                adminEditId.value = p.id;
+                adminTitle.value = p.title;
+                adminCategory.value = p.category;
+                adminPrice.value = p.priceJod;
+                adminBadge.value = p.badge || '';
+                adminLatest.checked = (p.latest === true);
+                adminImageFile.value = '';
+                uploadedImageDataUrl = p.imageUrl && p.imageUrl.startsWith('data:image') ? p.imageUrl : '';
+                adminImageUrl.value = uploadedImageDataUrl ? '' : (p.imageUrl || '');
+                adminSteamId.value = p.steamAppId || STEAM_APP_IDS[String(p.id)] || '';
+                adminDesc.value = p.desc || '';
+                adminFormTitle.textContent = `✏️ تعديل: ${p.title}`;
+                adminDeleteFormBtn.classList.remove('hidden');
+                adminCancelEditBtn.classList.remove('hidden');
+                updateAdminImagePreview();
+            }));
+
+            listEl.querySelectorAll('.admin-del-btn').forEach(btn => btn.addEventListener('click', () => {
+                const idx = PRODUCTS.findIndex(x => String(x.id) === btn.dataset.id);
+                if (idx !== -1) {
+                    PRODUCTS.splice(idx, 1);
+                    saveProductsToStorage();
+                    renderAdminList();
+                    renderLatestGames();
+                    renderCategories();
+                    renderProducts();
+                    showToast('تم حذف المنتج بنجاح');
+                }
+            }));
+        }
+
+        document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
+        function openAdminPanel() { adminModal.classList.remove('hidden'); renderAdminList(); }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey && e.shiftKey && e.code === 'KeyA') || (e.ctrlKey && e.altKey && e.code === 'KeyM')) {
+                e.preventDefault();
+                openAdminPanel();
+            }
+        });
+
+        let adminClicks = 0, adminClickTimer = null;
+        document.querySelector('header a[href="#"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            adminClicks++;
+            clearTimeout(adminClickTimer);
+            if (adminClicks >= 5) { adminClicks = 0; openAdminPanel(); }
+            else adminClickTimer = setTimeout(() => { adminClicks = 0; }, 1200);
+        });
+
+        adminCancelEditBtn.addEventListener('click', resetAdminForm);
+        adminDeleteFormBtn.addEventListener('click', () => {
+            const idx = PRODUCTS.findIndex(x => String(x.id) === String(adminEditId.value));
+            if (idx !== -1) {
+                PRODUCTS.splice(idx, 1);
+                saveProductsToStorage();
+                resetAdminForm();
+                renderAdminList();
+                renderLatestGames();
+                renderCategories();
+                renderProducts();
+                showToast('تم حذف المنتج بنجاح');
+            }
+        });
+        adminSearch.addEventListener('input', renderAdminList);
+
+        adminForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = adminEditId.value || String(Date.now());
+            const productData = {
+                id,
+                title: adminTitle.value.trim(),
+                category: adminCategory.value,
+                priceJod: parseFloat(adminPrice.value) || 0,
+                badge: adminBadge.value.trim() || 'Steam Offline',
+                latest: Boolean(adminLatest.checked),
+                imageUrl: uploadedImageDataUrl || adminImageUrl.value.trim(),
+                steamAppId: adminSteamId.value.trim() ? Number(adminSteamId.value.trim()) : '',
+                accent: 'from-blue-900/85 to-slate-900',
+                desc: adminDesc.value.trim() || `حساب رسمي للعبة ${adminTitle.value.trim()}.`
+            };
+            const existingIdx = PRODUCTS.findIndex(p => String(p.id) === String(id));
+            if (existingIdx !== -1) PRODUCTS[existingIdx] = { ...PRODUCTS[existingIdx], ...productData };
+            else PRODUCTS.unshift(productData);
+            saveProductsToStorage();
+            resetAdminForm();
+            renderAdminList();
+            renderLatestGames();
+            renderCategories();
+            renderProducts();
+            showToast('تم حفظ المنتج بنجاح');
+        });
+
+        document.getElementById('admin-export-btn').addEventListener('click', () => {
+            const jsonStr = JSON.stringify(PRODUCTS, null, 2);
+            copyTextToClipboard(jsonStr);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'products.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            const lc = PRODUCTS.filter(p => p.latest === true).length;
+            showToast(`تم تصدير ${PRODUCTS.length} منتج (${lc} حديثة) بنجاح!`);
+        });
+
+        const adminImportFile = document.getElementById('admin-import-file');
+        document.getElementById('admin-import-btn').addEventListener('click', () => { adminImportFile.value = ''; adminImportFile.click(); });
+        adminImportFile.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (!Array.isArray(parsed)) return showToast('صيغة الملف غير صحيحة');
+                    PRODUCTS.length = 0;
+                    parsed.forEach(p => PRODUCTS.push({ ...p, latest: p.latest === true }));
+                    saveProductsToStorage();
+                    resetAdminForm(); renderAdminList(); renderLatestGames(); renderCategories(); renderProducts();
+                    const lc = PRODUCTS.filter(p => p.latest === true).length;
+                    showToast(`تم استيراد ${PRODUCTS.length} منتج (${lc} حديثة) بنجاح!`);
+                } catch (err) { showToast('تعذّر قراءة الملف'); }
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById('admin-reset-btn').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_KEY);
+            PRODUCTS.length = 0;
+            DEFAULT_PRODUCTS.forEach(p => PRODUCTS.push(JSON.parse(JSON.stringify(p))));
+            renderAdminList(); renderLatestGames(); renderCategories(); renderProducts();
+            showToast('تمت إعادة ضبط المنتجات إلى القائمة الأصلية');
+        });
+    </script>
+</body>
+</html>
